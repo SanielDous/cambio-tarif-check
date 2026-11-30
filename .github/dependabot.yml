@@ -1,0 +1,48 @@
+# Dependabot keeps npm packages and GitHub Actions up to date.
+# Commit prefixes follow Conventional Commits: updates of runtime dependencies change the shipped
+# bundle and therefore produce a patch release ("fix"); everything else does not ("chore", "ci").
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    # Do not pick up versions younger than a week (protection against compromised releases).
+    # Security updates are not delayed by this.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      # One pull request for all minor and patch updates of each kind; majors come one by one.
+      runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+      tooling:
+        dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      # The types have to match the Node version used for building (see "engines").
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
