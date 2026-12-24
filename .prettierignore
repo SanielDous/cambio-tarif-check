@@ -6,3 +6,5 @@ test-results
 .superpowers
 docs
 src/routeTree.gen.ts
+# Verification file of the Google Search Console: must stay byte for byte as issued.
+public/google*.html
