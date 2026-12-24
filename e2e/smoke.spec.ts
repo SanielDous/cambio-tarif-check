@@ -268,3 +268,16 @@ test("writes nothing to browser storage and sets no cookies", async ({ page }) =
   expect(state.cookie).toBe("");
   expect(state.databases).toEqual([]);
 });
+
+test("serves the files for search engines next to the app", async ({ request }) => {
+  // Google Search Console checks ownership of the site with this file; its content is fixed.
+  const verification = await request.get(`${BASE_URL}google2c5ccdfc932470bf.html`);
+  expect(verification.status()).toBe(200);
+  expect(await verification.text()).toBe("google-site-verification: google2c5ccdfc932470bf.html");
+
+  const sitemap = await request.get(`${BASE_URL}sitemap.xml`);
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain(
+    "<loc>https://sanieldous.github.io/cambio-tarif-check/</loc>",
+  );
+});

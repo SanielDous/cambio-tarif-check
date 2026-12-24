@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The app uses hash routing, so the start page is the only address a search engine can index. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://sanieldous.github.io/cambio-tarif-check/</loc>
+  </url>
+</urlset>
